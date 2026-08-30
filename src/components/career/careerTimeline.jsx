@@ -1,3 +1,4 @@
+"use client";
 import * as React from 'react';
 import Timeline from '@mui/lab/Timeline';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
@@ -93,7 +94,7 @@ function JobMobileDevice({ job }) {
                     <DateShort dateString={job.startDate} />
                 </Typography>
                 <Box sx={{ paddingBottom: 2 }}>
-                    <Typography variant="h7" component="span">
+                    <Typography variant="subtitle1" component="span">
                         {job.title}
                     </Typography>
                     <Typography variant='body2'>{job.company}</Typography>

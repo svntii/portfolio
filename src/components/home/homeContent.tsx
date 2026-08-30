@@ -1,28 +1,21 @@
-import React, { useState } from "react";
+"use client";
+import { useState } from "react";
 import Box from "@mui/material/Box";
-
-import { Profile } from "../components/home/profileBox";
-import { BlogList } from "../components/blog/blogList";
-import { CareerBox } from "../components/career/careerBox";
-import config from "../app/config.json";
-import CssBaseline from "@mui/material/CssBaseline";
-import { getSortedPostsData } from "../../lib/posts";
-import { homeBoxStyle } from "@/app/styles";
-import Head from "next/head";
 import { motion } from "framer-motion";
+
+import { Profile } from "./profileBox";
+import { BlogList } from "../blog/blogList";
+import { CareerBox } from "../career/careerBox";
+import config from "@/app/config.json";
+import { homeBoxStyle } from "@/app/styles";
 import ParticlesComponent from "@/components/particles";
 
-export async function getStaticProps() {
-  const allPostsData = getSortedPostsData();
-  return {
-    props: {
-      allPostsData,
-    },
-  };
-}
-
-export default function Home({ allPostsData }) {
-  const [expandedBox, setExpandedBox] = useState(null);
+export function HomeContent({
+  allPostsData,
+}: {
+  allPostsData: { id: string; date: string; title: string }[];
+}) {
+  const [expandedBox, setExpandedBox] = useState<string | null>(null);
 
   return (
     <motion.main
@@ -31,12 +24,6 @@ export default function Home({ allPostsData }) {
       transition={{ duration: 0.5 }}
     >
       <ParticlesComponent />
-      <Head>
-        <title>{"svntiiago.com"}</title>
-        <link rel="icon" href="/app/favicon.ico" sizes="any" />
-      </Head>
-
-      <CssBaseline />
       <Box sx={{ ...homeBoxStyle }}>
         <Profile
           name={config.profile.name}
@@ -47,7 +34,7 @@ export default function Home({ allPostsData }) {
             config.profile.socials.github,
             config.profile.socials.linkedin,
             config.profile.socials.twitter,
-            config.profile.socials.email
+            config.profile.socials.email,
           ]}
           expandedBox={expandedBox}
           setExpandedBox={setExpandedBox}

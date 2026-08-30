@@ -1,9 +1,9 @@
+"use client";
 import { Box, Typography } from "@mui/material";
-import { CareerTimeline } from "../../components/career/careerTimeline";
-import Head from "next/head";
+import { CareerTimeline } from "./careerTimeline";
 import { motion } from "framer-motion";
 
-export default function AllJobs() {
+export function CareerContent() {
   const title = "My Job Journey 🚀";
   return (
     <motion.div
@@ -12,9 +12,6 @@ export default function AllJobs() {
       transition={{ duration: 0.5 }}
     >
       <Box sx={{ padding: "3em", background: "background.paper" }}>
-        <Head>
-          <title>{title}</title>
-        </Head>
         <Typography
           variant="h4"
           component="div"

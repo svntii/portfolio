@@ -1,20 +1,11 @@
-import { getSortedPostsData } from "../../../lib/posts";
+"use client";
 import Link from "next/link";
 import { Box, Typography, List, ListItem, ListItemText } from "@mui/material";
-import Head from "next/head";
+import { DateShortString } from "../date";
 import { motion } from "framer-motion";
 
-export async function getStaticProps() {
-  const allPostsData = getSortedPostsData();
-  return {
-    props: {
-      allPostsData,
-    },
-  };
-}
-
-export default function AllBlogs({ allPostsData }) {
-  const title = "All Posts 📑";
+export function AllProjects({ allProjectsData }) {
+  const title = "My Projects 🧑‍💻";
 
   return (
     <motion.div
@@ -23,9 +14,6 @@ export default function AllBlogs({ allPostsData }) {
       transition={{ duration: 0.5 }}
     >
       <Box sx={{ padding: "3em", background: "background.paper" }}>
-        <Head>
-          <title>{title}</title>
-        </Head>
         <Typography
           variant="h4"
           component="div"
@@ -35,17 +23,21 @@ export default function AllBlogs({ allPostsData }) {
         </Typography>
         <div>
           <List dense={true}>
-            {allPostsData.map(({ id, date, title }) => (
+            {allProjectsData.map(({ id, date, end, title }) => (
               <ListItem key={id} disablePadding>
                 <ListItemText
                   primary={
-                    <Link href={`/blog/${id}`} passHref>
-                      <Typography variant="h6" component="a">
-                        {title}
-                      </Typography>
-                    </Link>
+                    <Typography
+                      variant="h6"
+                      component={Link}
+                      href={`/project/${id}`}
+                    >
+                      {title}
+                    </Typography>
                   }
-                  secondary={date}
+                  secondary={`${DateShortString({
+                    dateString: date,
+                  })} to ${DateShortString({ dateString: end })}`}
                   sx={{ textAlign: "left" }}
                 />
               </ListItem>

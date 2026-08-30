@@ -1,12 +1,10 @@
-import { getAllProjectIds, getProjectData } from "../../../lib/projects";
+"use client";
 import { Box, Typography, Grid } from "@mui/material";
-import Head from "next/head";
-import Date, { DateShort } from "../../components/date";
-import BackButton from "../../components/home/backButton";
-
+import { DateShort } from "../date";
+import BackButton from "../home/backButton";
 import { motion } from "framer-motion";
 
-export default function Project({ projectData }) {
+export function ProjectContent({ projectData }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -14,15 +12,12 @@ export default function Project({ projectData }) {
       transition={{ duration: 0.5 }}
     >
       <Box>
-        <Head>
-          <title>{projectData.title}</title>
-        </Head>
         <Box sx={{ padding: "3em", background: "background.paper" }}>
           <Grid container spacing={2}>
-            <Grid item xs={1}>
+            <Grid size={1}>
               <BackButton />
             </Grid>
-            <Grid item xs={11}>
+            <Grid size={11}>
               <article>
                 <Typography variant="h4" sx={{ marginBottom: "1em" }}>
                   {projectData.title}
@@ -44,21 +39,4 @@ export default function Project({ projectData }) {
       </Box>
     </motion.div>
   );
-}
-
-export async function getStaticPaths() {
-  const paths = getAllProjectIds();
-  return {
-    paths,
-    fallback: false,
-  };
-}
-
-export async function getStaticProps({ params }) {
-  const projectData = await getProjectData(params.id);
-  return {
-    props: {
-      projectData,
-    },
-  };
 }

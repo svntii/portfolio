@@ -1,12 +1,10 @@
 "use client";
 import { Box, Stack, Typography, Paper } from "@mui/material";
-import Head from "next/head";
 import { motion } from "framer-motion";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Image from "next/image";
-import "./index.css";
 
 const photosData = [
   {
@@ -80,23 +78,18 @@ const photosData = [
     shotby: "@svntiiago",
     model: "",
     alt: "American Airlines over Citi Field",
-  }
+  },
 ];
 
-export default function AllCaptures() {
-  const title = "captured 📸";
-
+export function CapturedContent() {
   return (
-    <motion.Box
+    <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <Head>
-        <title>{title}</title>
-      </Head>
       <Gallery />
-    </motion.Box>
+    </motion.div>
   );
 }
 
@@ -128,7 +121,13 @@ function Gallery() {
                 height: "65vh",
               }}
             >
-              <Image src={photo.src} alt={photo.alt} fill objectFit="contain" />
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="100vw"
+                style={{ objectFit: "contain" }}
+              />
             </div>
             <Box
               sx={{

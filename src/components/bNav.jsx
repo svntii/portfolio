@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import BottomNavigation from "@mui/material/BottomNavigation";
@@ -8,15 +9,15 @@ import WorkHistoryIcon from "@mui/icons-material/WorkHistory";
 import CodeIcon from "@mui/icons-material/Code";
 import Link from "next/link";
 import GetAppIcon from "@mui/icons-material/GetApp";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import CameraIcon from "@mui/icons-material/Camera";
 
 export function BottomNav() {
-  const router = useRouter();
-  const [value, setValue] = useState(getInitialValue(router.pathname));
+  const pathname = usePathname();
+  const [value, setValue] = useState(getInitialValue(pathname));
   useEffect(() => {
-    setValue(getInitialValue(router.pathname));
-  }, [router.pathname]);
+    setValue(getInitialValue(pathname));
+  }, [pathname]);
 
   function getInitialValue(path) {
     switch (true) {
