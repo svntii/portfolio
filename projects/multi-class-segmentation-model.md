@@ -24,6 +24,7 @@ In these projects, I played a pivotal role in designing and implementing machine
 ## Skills
 ![Python][Python]
 ![PyTorch][PyTorch]
+![HuggingFace][HuggingFace]
 ![WandB][WandB]
 ![React][React]
 
@@ -34,5 +35,6 @@ In these projects, I played a pivotal role in designing and implementing machine
 
 [Python]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
 [PyTorch]: https://img.shields.io/badge/PyTorch-008000?style=for-the-badge&logo=pytorch&logoColor=white
+[HuggingFace]: https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black
 [WandB]: https://img.shields.io/badge/WandB-008000?style=for-the-badge&logo=wandb&logoColor=white
 [React]: https://shields.io/badge/react-black?logo=react&style=for-the-badge
