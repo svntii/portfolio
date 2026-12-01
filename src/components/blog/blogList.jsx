@@ -1,38 +1,35 @@
-import React from 'react';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import Link from 'next/link';
-import { profileBoxStyles } from '@/app/styles';
-import Date from '../../components/date';
-
+import React from "react";
+import Typography from "@mui/material/Typography";
+import Link from "next/link";
+import { ExpandableCard } from "../home/expandableCard";
+import Date from "../date";
 
 export function BlogList({ allPostsData, expandedBox, setExpandedBox }) {
-    const maxWidth = 600;
-    const maxHeight = 50;
-    const isExpanded = expandedBox === 'blog';
-    const setExpanded = () => setExpandedBox(isExpanded ? null : 'blog');
+  const isExpanded = expandedBox === "blog";
+  const setExpanded = () => setExpandedBox(isExpanded ? null : "blog");
 
-    return (
-        <Box sx={{
-            ...profileBoxStyles(maxWidth, isExpanded ? 'none' : maxHeight), width: '100%'
-        }}
-            onClick={setExpanded}>
-
-            <Typography variant="body1" sx={{ fontWeight: '600' }}>Blog 🧑‍💻</Typography>
-            <ul style={{ listStyle: 'none', padding: 0 }}>
-                {allPostsData.slice(0, 5).map(({ id, date, title }) => (
-                    <li key={id} style={{ marginBottom: '0.5em' }}>
-                        <Typography variant="h6" sx={{ fontStyle: "italic" }}>
-                            <Link href={`/blog/${id}`}>{title}</Link>
-                        </Typography>
-                        {date}
-                    </li>
-                ))}
-            </ul>
-
-            <Link href={"/blog"}>
-                <Typography variant="caption" sx={{}}>More...</Typography>
-            </Link>
-        </Box>
-    );
+  return (
+    <ExpandableCard
+      title="Blog 🧑‍💻"
+      expanded={isExpanded}
+      onToggle={setExpanded}
+      collapsedHeight={56}
+    >
+      <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+        {allPostsData.slice(0, 5).map(({ id, date, title }) => (
+          <li key={id} style={{ marginBottom: "0.75em" }}>
+            <Typography variant="h6" component="h3" sx={{ fontStyle: "italic" }}>
+              <Link href={`/blog/${id}`}>{title}</Link>
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              <Date dateString={date} />
+            </Typography>
+          </li>
+        ))}
+      </ul>
+      <Link href="/blog">
+        <Typography variant="caption">All posts</Typography>
+      </Link>
+    </ExpandableCard>
+  );
 }

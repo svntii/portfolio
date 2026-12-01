@@ -1,5 +1,6 @@
 "use client";
 import * as React from 'react';
+import { useId } from 'react';
 import Timeline from '@mui/lab/Timeline';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
 import TimelineConnector from '@mui/lab/TimelineConnector';
@@ -78,23 +79,23 @@ const ICONS = {
 
 function JobMobileDevice({ job }) {
     const Icon = ICONS[job.icon];
-    const boxStyles = { width: '120%' }
+    const boxStyles = { width: '100%' }
 
     return (
         <TimelineItem>
             <TimelineSeparator>
-                <TimelineConnector style={{ backgroundColor: 'black' }} />
-                <TimelineDot style={{ backgroundColor: 'purple' }}>
-                    {Icon && <Icon style={{ backgroundColor: 'purple' }} />}
+                <TimelineConnector sx={{ bgcolor: 'divider' }} />
+                <TimelineDot sx={{ bgcolor: 'secondary.main' }}>
+                    {Icon && <Icon />}
                 </TimelineDot>
-                <TimelineConnector style={{ backgroundColor: 'black' }} />
+                <TimelineConnector sx={{ bgcolor: 'divider' }} />
             </TimelineSeparator>
             <TimelineContent>
                 <Typography variant="body2" color="text.secondary">
                     <DateShort dateString={job.startDate} />
                 </Typography>
                 <Box sx={{ paddingBottom: 2 }}>
-                    <Typography variant="subtitle1" component="span">
+                    <Typography variant="subtitle1" component="h2">
                         {job.title}
                     </Typography>
                     <Typography variant='body2'>{job.company}</Typography>
@@ -124,7 +125,7 @@ function JobMobileDevice({ job }) {
 
 function JobRegular({ job }) {
     const Icon = ICONS[job.icon];
-    const boxStyles = { width: '80%' }
+    const boxStyles = { width: '100%', maxWidth: 720 }
 
     return (
         <TimelineItem  >
@@ -137,11 +138,11 @@ function JobRegular({ job }) {
             </TimelineOppositeContent>
             <TimelineSeparator>
 
-                <TimelineConnector style={{ backgroundColor: 'black' }} />
-                <TimelineDot style={{ backgroundColor: 'purple' }}>
-                    {Icon && <Icon style={{ backgroundColor: 'purple' }} />}
+                <TimelineConnector sx={{ bgcolor: 'divider' }} />
+                <TimelineDot sx={{ bgcolor: 'secondary.main' }}>
+                    {Icon && <Icon />}
                 </TimelineDot>
-                <TimelineConnector style={{ backgroundColor: 'black' }} />
+                <TimelineConnector sx={{ bgcolor: 'divider' }} />
 
 
             </TimelineSeparator>
@@ -149,7 +150,7 @@ function JobRegular({ job }) {
 
                 <Box sx={{ paddingBottom: 1, mb: 5 }}>
                     <Box>
-                        <Typography variant="h6" component="span">
+                        <Typography variant="h6" component="h2">
                             {job.title}
                         </Typography>
                         <Typography variant='body2'>{job.company}</Typography>
@@ -183,19 +184,22 @@ function JobRegular({ job }) {
 
 
 
-function ThoughtSection({ title, content, boxStyles }) {
+function ListAccordion({ title, items, boxStyles }) {
+    const id = useId();
+    const visible = (items || []).filter((item) => item && item.trim());
+    if (visible.length === 0) return null;
     return (
-        <Accordion sx={{ ...boxStyles }}>
+        <Accordion disableGutters sx={{ ...boxStyles, '&:before': { display: 'none' }, mb: 1 }}>
             <AccordionSummary
                 expandIcon={<ExpandMoreIcon />}
-                aria-controls="panel1a-content"
-                id="panel1a-header"
+                aria-controls={`${id}-content`}
+                id={`${id}-header`}
             >
                 <Typography>{title}</Typography>
             </AccordionSummary>
-            <AccordionDetails>
-                <ul>
-                    {content.map((item, index) => (
+            <AccordionDetails id={`${id}-content`} role="region" aria-labelledby={`${id}-header`}>
+                <ul style={{ margin: 0, paddingLeft: '1.25em' }}>
+                    {visible.map((item, index) => (
                         <li key={index}>
                             <Typography align="left" sx={{ paddingBottom: 1 }}>{item}</Typography>
                         </li>
@@ -204,50 +208,16 @@ function ThoughtSection({ title, content, boxStyles }) {
             </AccordionDetails>
         </Accordion>
     );
+}
+
+function ThoughtSection({ title, content, boxStyles }) {
+    return <ListAccordion title={title} items={content} boxStyles={boxStyles} />;
 }
 
 function JobDetails({ title, listItem, boxStyles }) {
-    return (
-        <Accordion sx={{ ...boxStyles }}>
-            <AccordionSummary
-                expandIcon={<ExpandMoreIcon />}
-                aria-controls="panel1a-content"
-                id="panel1a-header"
-            >
-                <Typography>{title}</Typography>
-            </AccordionSummary>
-            <AccordionDetails>
-                <ul>
-                    {listItem.map((item, index) => (
-                        <li key={index}>
-                            <Typography align="left" sx={{ paddingBottom: 1 }}>{item}</Typography>
-                        </li>
-                    ))}
-                </ul>
-            </AccordionDetails>
-        </Accordion>
-    );
+    return <ListAccordion title={title} items={listItem} boxStyles={boxStyles} />;
 }
 
 function AccordionSection({ title, listItem, boxStyles }) {
-    return (
-        <Accordion sx={{ ...boxStyles }}>
-            <AccordionSummary
-                expandIcon={<ExpandMoreIcon />}
-                aria-controls="panel1a-content"
-                id="panel1a-header"
-            >
-                <Typography>{title}</Typography>
-            </AccordionSummary>
-            <AccordionDetails>
-                <ul>
-                    {listItem.map((item, index) => (
-                        <li key={index}>
-                            <Typography align="left" sx={{ paddingBottom: 1 }}>{item}</Typography>
-                        </li>
-                    ))}
-                </ul>
-            </AccordionDetails>
-        </Accordion>
-    );
+    return <ListAccordion title={title} items={listItem} boxStyles={boxStyles} />;
 }

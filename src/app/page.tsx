@@ -3,7 +3,7 @@ import { getSortedPostsData } from "../../lib/posts";
 import { HomeContent } from "@/components/home/homeContent";
 
 export const metadata: Metadata = {
-  title: "svntiiago.com",
+  title: { absolute: "Santiago Rodriguez | svntiiago.com" },
 };
 
 export default function Home() {

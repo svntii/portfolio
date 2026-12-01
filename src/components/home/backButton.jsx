@@ -1,16 +1,18 @@
-"use client";
-import { useRouter } from 'next/navigation';
-import IconButton from '@mui/material/IconButton';
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+import Link from "next/link";
+import Button from "@mui/material/Button";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 
-const BackButton = () => {
-    const router = useRouter();
-
-    return (
-        <IconButton sx={{ color: 'purple' }} onClick={() => router.back()}>
-            <ArrowBackIosIcon />
-        </IconButton>
-    );
-}
+// A plain link back to the list page. Unlike router.back(), it works
+// when someone lands on a post directly from a shared link.
+const BackButton = ({ href, label }) => (
+  <Button
+    component={Link}
+    href={href}
+    startIcon={<ArrowBackIosNewIcon fontSize="small" />}
+    sx={{ mb: 2, ml: -1 }}
+  >
+    {label}
+  </Button>
+);
 
 export default BackButton;
