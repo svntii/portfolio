@@ -10,6 +10,7 @@ export function BlogList({ allPostsData, expandedBox, setExpandedBox }) {
 
   return (
     <ExpandableCard
+      index={3}
       title="Blog 🧑‍💻"
       expanded={isExpanded}
       onToggle={setExpanded}

@@ -33,7 +33,7 @@ export function BottomNav() {
     <Paper
       component="nav"
       aria-label="Main"
-      elevation={8}
+      elevation={0}
       sx={{
         position: "fixed",
         bottom: 0,
@@ -41,7 +41,10 @@ export function BottomNav() {
         right: 0,
         zIndex: 1100,
         borderTop: 1,
-        borderColor: "divider",
+        borderColor: "rgba(255,255,255,0.08)",
+        bgcolor: "rgba(10,10,10,0.72)",
+        backdropFilter: "blur(14px) saturate(160%)",
+        WebkitBackdropFilter: "blur(14px) saturate(160%)",
         pb: "env(safe-area-inset-bottom)",
       }}
     >
@@ -49,7 +52,16 @@ export function BottomNav() {
         value={value}
         showLabels
         sx={{
-          "& .MuiBottomNavigationAction-root": { minWidth: 0, px: 0.5 },
+          bgcolor: "transparent",
+          "& .MuiBottomNavigationAction-root": {
+            minWidth: 0,
+            px: 0.5,
+            transition: "color 0.2s",
+            "&:hover": { color: "primary.main" },
+          },
+          "& .Mui-selected .MuiSvgIcon-root": {
+            filter: "drop-shadow(0 0 8px rgba(179,136,255,0.75))",
+          },
           "& .MuiBottomNavigationAction-label": {
             fontSize: { xs: "0.7rem", sm: "0.8rem" },
           },

@@ -27,7 +27,27 @@ export function Page({
       }}
     >
       {title && (
-        <Typography variant="h4" component="h1" sx={{ mb: 3 }}>
+        <Typography
+          variant="h4"
+          component="h1"
+          sx={{
+            mb: 3,
+            pb: 1.5,
+            fontWeight: 700,
+            letterSpacing: "-0.01em",
+            position: "relative",
+            "&::after": {
+              content: '""',
+              position: "absolute",
+              left: 0,
+              bottom: 0,
+              width: 72,
+              height: 3,
+              borderRadius: 2,
+              background: "linear-gradient(90deg, #b388ff, #8a2be2)",
+            },
+          }}
+        >
           {title}
         </Typography>
       )}
