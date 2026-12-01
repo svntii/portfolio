@@ -1,6 +1,6 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import Box from "@mui/material/Box";
+import React from "react";
+import Paper from "@mui/material/Paper";
 import BottomNavigation from "@mui/material/BottomNavigation";
 import BottomNavigationAction from "@mui/material/BottomNavigationAction";
 import HomeIcon from "@mui/icons-material/Home";
@@ -12,76 +12,94 @@ import GetAppIcon from "@mui/icons-material/GetApp";
 import { usePathname } from "next/navigation";
 import CameraIcon from "@mui/icons-material/Camera";
 
-export function BottomNav() {
-  const pathname = usePathname();
-  const [value, setValue] = useState(getInitialValue(pathname));
-  useEffect(() => {
-    setValue(getInitialValue(pathname));
-  }, [pathname]);
+const RESUME_PATH = "/SJRODRIGUEZ_ATS.pdf";
 
-  function getInitialValue(path) {
-    switch (true) {
-      case path === "/project":
-      case path.startsWith("/project/"):
-        return 0;
-      case path === "/blog":
-      case path.startsWith("/blog/"):
-        return 1;
-      case path === "/":
-        return 2;
-      case path === "/career":
-        return 3;
-      case path === "/captured":
-        return 4;
-      case path === "/SJRODRIGUEZ_ATS.pdf":
-        return 5;
-      default:
-        return 2;
-    }
-  }
+function currentValue(path) {
+  if (path === "/project" || path.startsWith("/project/")) return 0;
+  if (path === "/blog" || path.startsWith("/blog/")) return 1;
+  if (path === "/career") return 3;
+  if (path === "/captured") return 4;
+  if (path === "/") return 2;
+  return false;
+}
+
+const iconStyle = { fontSize: 28 };
+
+export function BottomNav() {
+  const pathname = usePathname() ?? "/";
+  const value = currentValue(pathname);
 
   return (
-    <Box sx={{ width: "100%", position: "fixed", bottom: 0 }}>
+    <Paper
+      component="nav"
+      aria-label="Main"
+      elevation={8}
+      sx={{
+        position: "fixed",
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1100,
+        borderTop: 1,
+        borderColor: "divider",
+        pb: "env(safe-area-inset-bottom)",
+      }}
+    >
       <BottomNavigation
         value={value}
-        onChange={(event, newValue) => {
-          setValue(newValue);
+        showLabels
+        sx={{
+          "& .MuiBottomNavigationAction-root": { minWidth: 0, px: 0.5 },
+          "& .MuiBottomNavigationAction-label": {
+            fontSize: { xs: "0.7rem", sm: "0.8rem" },
+          },
         }}
       >
         <BottomNavigationAction
-          icon={<CodeIcon style={{ fontSize: 40 }} />}
+          label="Projects"
+          icon={<CodeIcon style={iconStyle} />}
           LinkComponent={Link}
           href="/project"
+          aria-current={value === 0 ? "page" : undefined}
         />
-
         <BottomNavigationAction
-          icon={<RssFeedIcon style={{ fontSize: 40 }} />}
+          label="Blog"
+          icon={<RssFeedIcon style={iconStyle} />}
           LinkComponent={Link}
           href="/blog"
+          aria-current={value === 1 ? "page" : undefined}
         />
         <BottomNavigationAction
-          icon={<HomeIcon style={{ fontSize: 40 }} />}
+          label="Home"
+          icon={<HomeIcon style={iconStyle} />}
           LinkComponent={Link}
           href="/"
+          aria-current={value === 2 ? "page" : undefined}
         />
         <BottomNavigationAction
-          icon={<WorkHistoryIcon style={{ fontSize: 40 }} />}
+          label="Career"
+          icon={<WorkHistoryIcon style={iconStyle} />}
           LinkComponent={Link}
           href="/career"
+          aria-current={value === 3 ? "page" : undefined}
         />
         <BottomNavigationAction
-          icon={<CameraIcon style={{ fontSize: 40 }} />}
+          label="Photos"
+          icon={<CameraIcon style={iconStyle} />}
           LinkComponent={Link}
           href="/captured"
+          aria-current={value === 4 ? "page" : undefined}
         />
         <BottomNavigationAction
-          icon={<GetAppIcon style={{ fontSize: 40 }} />}
+          label="Resume"
+          icon={<GetAppIcon style={iconStyle} />}
           component="a"
-          href="/SJRODRIGUEZ_ATS.pdf"
+          href={RESUME_PATH}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Resume (PDF, opens in a new tab)"
         />
       </BottomNavigation>
-    </Box>
+    </Paper>
   );
 }

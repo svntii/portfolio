@@ -1,101 +1,90 @@
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import { profileBoxStyles } from '@/app/styles';
-
+import Typography from "@mui/material/Typography";
+import { ExpandableCard } from "./expandableCard";
 
 interface ProfilePage {
-    name: string;
-    title: string;
-    description: string;
-    interests: string[];
-    socials: string[];
-    expandedBox: string | null;
-    setExpandedBox: (value: string | null) => void
+  name: string;
+  title: string;
+  description: string;
+  interests: string[];
+  socials: string[];
+  expandedBox: string | null;
+  setExpandedBox: (value: string | null) => void;
 }
 
-export function Profile({ name, title, description, interests, socials, expandedBox, setExpandedBox }: ProfilePage) {
+export function Profile({
+  name,
+  title,
+  description,
+  interests,
+  socials,
+  expandedBox,
+  setExpandedBox,
+}: ProfilePage) {
+  const toggle = (key: string) => () =>
+    setExpandedBox(expandedBox === key ? null : key);
 
-
-    return (
-        <div>
-            {BioBox({
-                name,
-                title,
-                description,
-                isExpanded: expandedBox === 'bio',
-                setExpanded: () => setExpandedBox(expandedBox === 'bio' ? null : 'bio')
-            })
-            }
-
-            {InterestsBox({
-                interests,
-                isExpanded: expandedBox === 'interests',
-                setExpanded: () => setExpandedBox(expandedBox === 'interests' ? null : 'interests')
-            })}
-
-            {SocialsBox({
-                socials,
-                isExpanded: expandedBox === 'socials',
-                setExpanded: () => setExpandedBox(expandedBox === 'socials' ? null : 'socials')
-            })}
-        </div>
-    );
-}
-
-function BioBox({ name, title, description, isExpanded, setExpanded }: { name: string, title: string, description: string, isExpanded: boolean, setExpanded: () => void }) {
-    const maxWidth = 600;
-    const maxHeight = 90;
-
-    return (
-        <Box sx={{
-            ...profileBoxStyles(maxWidth, isExpanded ? 'none' : maxHeight)
-        }}
-            onClick={setExpanded}>
-
-            <Typography variant="h4" component="div" sx={{ color: 'text.primary', '&:hover': { backgroundColor: 'blueviolet', color: 'white' } }}>
-                {name}
+  return (
+    <>
+      <ExpandableCard
+        heading={
+          <>
+            <Typography variant="h4" component="h1">
+              {name}
             </Typography>
-            <Typography variant="body1" gutterBottom sx={{ color: 'text.primary', fontStyle: 'italic', '&:hover': { backgroundColor: 'blueviolet', color: 'white' }, paddingBottom: 1 }}>
-                {title}
+            <Typography
+              variant="body1"
+              sx={{ fontStyle: "italic", color: "text.secondary" }}
+            >
+              {title}
             </Typography>
-            <Typography variant="body2" sx={{ color: 'text.primary', '&:hover': { backgroundColor: 'blueviolet', color: 'white' } }}>
-                {description}
-            </Typography>
-        </Box>
-    );
+          </>
+        }
+        expanded={expandedBox === "bio"}
+        onToggle={toggle("bio")}
+        collapsedHeight={48}
+      >
+        <Typography variant="body2">{description}</Typography>
+      </ExpandableCard>
+
+      <ExpandableCard
+        title="Interests 🧠"
+        expanded={expandedBox === "interests"}
+        onToggle={toggle("interests")}
+        collapsedHeight={24}
+      >
+        {interests.map((interest) => (
+          <Typography key={interest} variant="body2">
+            {interest}
+          </Typography>
+        ))}
+      </ExpandableCard>
+
+      <ExpandableCard
+        title="Socials 📱"
+        expanded={expandedBox === "socials"}
+        onToggle={toggle("socials")}
+        collapsedHeight={24}
+      >
+        {socials.map((social) => (
+          <Typography key={social} variant="body2">
+            <a
+              href={socialHref(social)}
+              target={isEmail(social) ? undefined : "_blank"}
+              rel={isEmail(social) ? undefined : "noopener noreferrer"}
+            >
+              {social}
+            </a>
+          </Typography>
+        ))}
+      </ExpandableCard>
+    </>
+  );
 }
 
-function InterestsBox({ interests, isExpanded, setExpanded }: { interests: string[], isExpanded: boolean, setExpanded: () => void }) {
-    const maxWidth = 600;
-    const maxHeight = 50;
-    return (
-        <Box sx={{ ...profileBoxStyles(maxWidth, isExpanded ? 'none' : maxHeight) }} onClick={setExpanded}>
-            <Typography variant="body1" sx={{ color: 'text.primary', fontWeight: '600', paddingBottom: 1.5 }}>Interests 🧠</Typography>
-            {interests.map((interest, index) => (
-                <Typography key={index} variant="body2" sx={{ color: 'text.primary', '&:hover': { backgroundColor: 'blueviolet', color: 'white' } }}>
-                    {interest}
-                </Typography>
-            ))}
-        </Box>
-    );
+function isEmail(value: string) {
+  return value.includes("@") && !value.includes("/");
 }
 
-
-function SocialsBox({ socials, isExpanded, setExpanded }: { socials: string[], isExpanded: boolean, setExpanded: () => void }) {
-    const maxWidth = 600;
-    const maxHeight = 50;
-    return (
-        <Box sx={{ ...profileBoxStyles(maxWidth, isExpanded ? 'none' : maxHeight) }} onClick={setExpanded}>
-            <Typography variant="body1" sx={{ color: 'text.primary', fontWeight: '600', paddingBottom: 1.5 }}>Socials 📱</Typography>
-            {socials.map((social, index) => (
-                <a key={index} href={"https://" + social} target="_blank" rel="noopener noreferrer">
-                    <Typography variant="body2" sx={{ color: 'text.primary', '&:hover': { backgroundColor: 'blueviolet', color: 'white' } }}>
-                        {social}
-                    </Typography>
-                </a>
-            ))}
-        </Box>
-    );
+function socialHref(value: string) {
+  return isEmail(value) ? `mailto:${value}` : `https://${value}`;
 }

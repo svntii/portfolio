@@ -1,42 +1,26 @@
-"use client";
-import { Box, Typography, Grid } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import ReactMarkdown from "react-markdown";
 import { DateShort } from "../date";
 import BackButton from "../home/backButton";
-import { motion } from "framer-motion";
+import { Page } from "../layout/page";
+import { proseSx } from "../layout/prose";
 
 export function ProjectContent({ projectData }) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      <Box>
-        <Box sx={{ padding: "3em", background: "background.paper" }}>
-          <Grid container spacing={2}>
-            <Grid size={1}>
-              <BackButton />
-            </Grid>
-            <Grid size={11}>
-              <article>
-                <Typography variant="h4" sx={{ marginBottom: "1em" }}>
-                  {projectData.title}
-                </Typography>
-                <Typography
-                  variant="subtitle1"
-                  sx={{ marginBottom: "1em", color: "gray" }}
-                >
-                  <DateShort dateString={projectData.date} /> to{" "}
-                  <DateShort dateString={projectData.end} />
-                </Typography>
-                <div
-                  dangerouslySetInnerHTML={{ __html: projectData.contentHtml }}
-                />
-              </article>
-            </Grid>
-          </Grid>
+    <Page maxWidth={760}>
+      <BackButton href="/project" label="All projects" />
+      <article>
+        <Typography variant="h3" component="h1" sx={{ mb: 1, fontSize: { xs: "2rem", md: "2.75rem" } }}>
+          {projectData.title}
+        </Typography>
+        <Typography variant="subtitle1" sx={{ mb: 3, color: "text.secondary" }}>
+          <DateShort dateString={projectData.date} /> to{" "}
+          <DateShort dateString={projectData.end} />
+        </Typography>
+        <Box sx={{ ...proseSx, "& p img": { mr: 1, verticalAlign: "middle" } }}>
+          <ReactMarkdown>{projectData.markdownContent}</ReactMarkdown>
         </Box>
-      </Box>
-    </motion.div>
+      </article>
+    </Page>
   );
 }
