@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import Box from "@mui/material/Box";
-import { motion } from "framer-motion";
 
 import { Profile } from "./profileBox";
 import { BlogList } from "../blog/blogList";
@@ -18,13 +17,9 @@ export function HomeContent({
   const [expandedBox, setExpandedBox] = useState<string | null>(null);
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
+    <Box component="main" sx={{ animation: "fadeIn 0.5s ease-out" }}>
       <ParticlesComponent />
-      <Box sx={{ ...homeBoxStyle }}>
+      <Box sx={homeBoxStyle}>
         <Profile
           name={config.profile.name}
           title={config.profile.title}
@@ -46,6 +41,6 @@ export function HomeContent({
         />
         <CareerBox expandedBox={expandedBox} setExpandedBox={setExpandedBox} />
       </Box>
-    </motion.main>
+    </Box>
   );
 }

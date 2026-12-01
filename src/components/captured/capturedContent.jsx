@@ -1,6 +1,5 @@
 "use client";
 import { Box, Stack, Typography, Paper } from "@mui/material";
-import { motion } from "framer-motion";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -83,13 +82,24 @@ const photosData = [
 
 export function CapturedContent() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+    <Box
+      component="main"
+      sx={{
+        maxWidth: 1100,
+        mx: "auto",
+        px: { xs: 1, sm: 3 },
+        pt: { xs: 2, md: 4 },
+        pb: 14,
+        animation: "fadeIn 0.5s ease-out",
+        "& .slick-dots li button:before": { color: "#fff" },
+        "& .slick-dots li.slick-active button:before": { color: "#b388ff" },
+      }}
     >
+      <Typography variant="h4" component="h1" sx={{ mb: 2, px: 1 }}>
+        captured 📸
+      </Typography>
       <Gallery />
-    </motion.div>
+    </Box>
   );
 }
 
@@ -107,7 +117,7 @@ function Gallery() {
   return (
     <Slider {...settings}>
       {photosData.map((photo, index) => (
-        <Paper elevation={3} sx={{ padding: 2, margin: 2 }} key={index}>
+        <Paper elevation={3} sx={{ padding: { xs: 1, sm: 2 }, margin: { xs: 1, sm: 2 } }} key={photo.src}>
           <Stack
             direction="column"
             justifyContent="flex-start"
@@ -118,23 +128,25 @@ function Gallery() {
               style={{
                 position: "relative",
                 width: "100%",
-                height: "65vh",
+                height: "60vh",
               }}
             >
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="100vw"
+                priority={index === 0}
+                sizes="(max-width: 1100px) 100vw, 1100px"
                 style={{ objectFit: "contain" }}
               />
             </div>
             <Box
               sx={{
                 textAlign: "left",
-                background: "gray",
-                color: "white",
-                p: 1,
+                bgcolor: "rgba(255,255,255,0.06)",
+                color: "text.secondary",
+                borderRadius: 1,
+                p: 1.5,
               }}
             >
               <Typography variant="body1">project: {photo.project}</Typography>

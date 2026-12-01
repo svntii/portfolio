@@ -1,21 +1,12 @@
-
 export const homeBoxStyle = {
-    display: 'flex',
-    flexDirection: 'column',
-    height: '100vh',
-    alignItems: 'center',
-    justifyContent: 'center',
-    background: 'black',
-    padding: '1em'
+  position: "relative",
+  zIndex: 2,
+  display: "flex",
+  flexDirection: "column",
+  minHeight: "100dvh",
+  alignItems: "center",
+  justifyContent: "center",
+  px: 2,
+  pt: 3,
+  pb: 14,
 };
-
-export function profileBoxStyles(maxWidth, maxHeight, overflowMaxHeight) {
-    return {
-        maxWidth: maxWidth,
-        maxHeight: maxHeight, bgcolor: 'background.paper',
-        p: 2,
-        mt: 2,
-        overflow: 'hidden',
-        borderRadius: '8px',
-    }
-}
