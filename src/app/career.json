@@ -1,7 +1,7 @@
 {
     "jobs": [
         {
-            "title": "Software Engineer [Evolve]",
+            "title": "Software Engineer, Evolve Rotational Program",
             "company": "Apple",
             "startDate": "2024-07-27",
             "endDate": "",
@@ -9,16 +9,30 @@
             "icon": "apple",
             "responsibilities": [
                 "Joined 3 x 8 month rotational program in the Services Organization that focuses on developing future visionaries in Apple.",
-                "Rotation 1: Apple Sports Client Team (7/2024 - 3/2024)", 
-                "Developed new iOS features, improved layout rendering performance, and implemented accessibility improvements throughout the app.",
+                "Apple TV & Sports: Sports Server (Java, GraphQL, Redis, PostgreSQL, WebSockets)",
+                "Directly responsible engineer for multiple sports and their third-party data providers: build and support Java services that ingest live feeds and serve them over GraphQL and REST to the Apple Sports app; on-call. Own features end to end using dependency injection and type-safe modeling.",
+                "Supported the app's global expansion into markets missing their top soccer leagues, where the team cut league launches from a year (three leagues at a time) to two months. Partnered with an EPM to document the cross-team launch process and coordinate readiness with content-operations teams and an external partner; enabling a league is now a feature-flag change for Product Ops, with no client release.",
+                "Migrated live-data delivery to a WebSocket transport after a partner deprecated an API endpoint: refactored existing code, designed the transport (reconnect, keepalive, de-duplication, bounded queues), tested, validated and rolled out behind a feature flag; now in production.",
+                "Helped reduce on-call triage by building a Python MCP server and an LLM-agent Slack front end that let vendors self-triage data-pipeline issues instead of broadly paging on-call; the agent answers pipeline questions and drafts bug reports for engineer review.",
+                "Enabled developers to point coding agents at server and client data to inspect behavior, make feature changes and validate them in a closed loop.",
+                "Built a before/after harness that replays live inputs through baseline and changed code; verified a data-pipeline rewrite and caught a regression unit tests missed.",
+                "Contributed to integrating a new third-party data provider end to end: spec-generated API client, polling and state conversion, persistence, playback replay and vending.",
+                "Debugged production defects from logs, metrics and error tracking; built a CLI that turns recorded data into test fixtures, plus pipeline-health dashboards and alerts.",
+                "Apple TV & Sports: Sports Client (SwiftUI, client/server architecture)",
+                "Built iOS features in SwiftUI: pre-game lineups, accessibility reflow for box scores and standings, Quick Actions.",
                 "Key Features: Motorsports [Scoreboard], Quick Actions, Accessibility Reflow, and Pre-Game Lineups",
-                "Rotation 2: Apple Sports Server Team (3/2025 - 11/2025)"
+                "Prototyped LLM tools and hackathon demos, presented to engineering leadership."
             ],
             "skills": [
-                "Swift/UI - Client",
-                "Python - Client",
-                "LangChain - Client",
-                "Java - Server"
+                "Java",
+                "GraphQL",
+                "REST",
+                "WebSockets",
+                "Redis",
+                "PostgreSQL",
+                "Python",
+                "MCP",
+                "SwiftUI"
             ],
             "thoughts": [
                 "After not getting a return offer from my internship, I was in the dark. I applied to countless roles, but through that darkness, I knew my baseline. I knew the culture and the type of challenges I wanted to work with. After some time, I received an email from a recruiter from Apple regarding a SWE Accelerate Program. It focused on accelerating the recruiting process. That program was very tedious. Over 12 interviews, and I ended up getting a 2 verbal offers. However, during that time I was introduced to Evolve by a great friend (SebMaster). If not for him, I would have never known about this opportunity. Evolve is a rotational program ( 3 x 8months) with the Services Organization of Apple. At the time writing this I have no experience yet, but I am excited to start working there.",
@@ -33,22 +47,23 @@
             "location": "San Diego, CA",
             "icon": "apple",
             "responsibilities": [
-                "Joined the Enterprise Education Technologies Boost Team and actively contributed to the development of customer features and internal tooling.",
-                "Architected a swift framework that leveraged SPI's and XPC services to enhance the overall customer experience.",
+                "Joined the Education Enterprise Technology Boost Team.",
+                "Designed a Swift framework using SPI and XPC services to support future feature development.",
                 "Worked with interns in the iContest to create a compelling visual abstract, and pitching the feature to senior executives.",
-                "Tested, screened and triaged bugs by viewing device logs and finding a clearer, defined way of reproducibility."
+                "Triaged bugs from device logs and wrote reproduction steps for engineers."
             ],
             "skills": [
-                "Swift/UI",
+                "Swift",
                 "Objective-C",
-                "X-Code",
                 "IPC",
+                "XPC",
                 "ScreenTime",
+                "Xcode",
                 "Device Management"
             ],
             "thoughts": [
                 "One of the most common questions I get asked is, 'How did you get an internship at Apple?' The answer is simple, I luck. After applying to countless roles and hearing nothing back. One day right before taking my final for Paradigms, I recieved an intro email from my recruiter. My heart dropped and I thought I was being scammed (up until my first day on the job, I thought I was being scammed). After a couple of rounds of interviewing I received my offer and I was elated. My experience during this internship was amazing. I learned a TON, and gained insight on the brilliancy behind Apple's products. I want to end up at San Diego, because it was the perfect compliment that made work-life balance. Shout out Jono, Melissa, and the everyone I worked with. Yall are amazing, fr. Unforately, I wasn't given a return offer, and so leaving out of Apple was nerve racking but I had to bet on myself looking for FT opportunities."
-            ]    
+            ]
         },
         {
             "title": "Software Engineer Intern",
