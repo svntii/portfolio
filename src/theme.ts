@@ -18,6 +18,26 @@ export const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
+        // Soft purple aurora behind every page. A fixed layer (rather than
+        // background-attachment: fixed, which iOS ignores) so it stays put
+        // while long pages scroll.
+        "body::before": {
+          content: '""',
+          position: "fixed",
+          inset: 0,
+          zIndex: -1,
+          pointerEvents: "none",
+          background:
+            "radial-gradient(60vmax 40vmax at 15% 10%, rgba(138,43,226,0.22), transparent 60%), radial-gradient(50vmax 35vmax at 90% 85%, rgba(179,136,255,0.14), transparent 60%), #000",
+        },
+        // Translucent surface for cards, rows and panels on top of the
+        // background. No backdrop blur here: these sit over a moving
+        // canvas, and blurring dozens of them every frame is costly on
+        // phones.
+        ".surface": {
+          backgroundColor: "rgba(14, 14, 18, 0.72)",
+          border: "1px solid rgba(255, 255, 255, 0.1)",
+        },
         a: { color: "#b388ff" },
         "a:hover": { color: "#d1b3ff" },
         ":focus-visible": {

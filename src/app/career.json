@@ -153,14 +153,14 @@
         },
         {
             "title": "Warehouse (Bike Assembler)",
-            "company": "Peleton",
+            "company": "Peloton",
             "startDate": "2019-06-27",
             "endDate": "2021-08-05",
             "location": "Mount Vernon, NY",
             "icon": "default",
             "responsibilities": [
                 "Assembled bikes according to company specifications and quality standards",
-                "Inspected final products to ensure they met Peleton's high-quality standards",
+                "Inspected final products to ensure they met Peloton's high-quality standards",
                 "Maintained a clean and safe work environment",
                 "Collaborated with warehouse team to manage and organize inventory"
             ],

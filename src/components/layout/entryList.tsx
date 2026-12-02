@@ -25,7 +25,7 @@ export function EntryList({
               borderRadius: 3,
               border: 1,
               borderColor: "rgba(255,255,255,0.1)",
-              bgcolor: "background.paper",
+              bgcolor: "rgba(14, 14, 18, 0.72)",
               color: "text.primary",
               textDecoration: "none",
               transition:
