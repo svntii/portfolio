@@ -13,6 +13,7 @@ export function CareerBox({ expandedBox, setExpandedBox }) {
   return (
     <ExpandableCard
       index={4}
+      id="career"
       title="Job History 💰"
       expanded={isExpanded}
       onToggle={setExpanded}

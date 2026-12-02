@@ -25,3 +25,30 @@ export function excerpt(markdown: string, max = 160) {
   if (text.length <= max) return text;
   return text.slice(0, text.lastIndexOf(" ", max)).replace(/[,.;:]$/, "") + "…";
 }
+
+// URL-safe id from text: "Symptoms + importance" -> "symptoms-importance".
+export function slugify(text: string) {
+  return text
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// Hands out unique slugs within one page: a repeated heading gets "-2".
+export function createSlugger() {
+  const seen = new Map<string, number>();
+  return (text: string) => {
+    const base = slugify(text) || "section";
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    return n === 1 ? base : `${base}-${n}`;
+  };
+}
+
+// Stable id for a career entry, e.g. "apple-2024".
+export function jobId(job: { company: string; startDate: string }) {
+  return `${slugify(job.company)}-${job.startDate.slice(0, 4)}`;
+}

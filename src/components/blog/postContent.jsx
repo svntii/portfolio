@@ -7,6 +7,7 @@ import BackButton from "../home/backButton";
 import { Page } from "../layout/page";
 import { proseSx, articleSx } from "../layout/prose";
 import { ReadingProgress } from "./readingProgress";
+import { anchoredHeadings } from "../layout/anchoredHeading";
 
 export function PostContent({ postData }) {
   return (
@@ -21,7 +22,7 @@ export function PostContent({ postData }) {
           <Date dateString={postData.date} />
         </Typography>
         <Box sx={proseSx}>
-          <ReactMarkdown components={{ img: CustomImage }}>
+          <ReactMarkdown components={{ img: CustomImage, ...anchoredHeadings() }}>
             {postData.markdownContent}
           </ReactMarkdown>
         </Box>

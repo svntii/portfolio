@@ -35,6 +35,7 @@ export function Profile({
     <>
       <ExpandableCard
         index={0}
+        id="bio"
         heading={
           <>
             <Typography
@@ -74,6 +75,7 @@ export function Profile({
 
       <ExpandableCard
         index={1}
+        id="interests"
         title="Interests 🧠"
         expanded={expandedBox === "interests"}
         onToggle={toggle("interests")}
@@ -97,6 +99,7 @@ export function Profile({
 
       <ExpandableCard
         index={2}
+        id="socials"
         title="Socials 📱"
         expanded={expandedBox === "socials"}
         onToggle={toggle("socials")}

@@ -30,6 +30,8 @@ import GolfCourseIcon from '@mui/icons-material/GolfCourse';
 
 import career from "@/app/career.json";
 import { DateShort } from "@/components/date";
+import { CopyLink } from "@/components/copyLink";
+import { jobId } from "@/lib/format";
 
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -54,6 +56,18 @@ export function CareerTimeline() {
     }
 
     const align = isSmallScreen ? smallScreenAlign : regularScreenAlign;
+
+    // A link like /career#apple-2024 opens at that role. The timeline
+    // switches between its phone and desktop layouts after it loads, so
+    // scroll again once that has settled.
+    React.useEffect(() => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) return;
+        const frame = requestAnimationFrame(() =>
+            document.getElementById(id)?.scrollIntoView({ block: "start" })
+        );
+        return () => cancelAnimationFrame(frame);
+    }, [isSmallScreen]);
 
 
     return (
@@ -82,7 +96,7 @@ function JobMobileDevice({ job }) {
     const boxStyles = { width: '100%' }
 
     return (
-        <TimelineItem className="reveal">
+        <TimelineItem className="reveal" id={jobId(job)}>
             <TimelineSeparator>
                 <TimelineConnector sx={{ bgcolor: 'divider' }} />
                 <TimelineDot sx={{ background: 'linear-gradient(135deg, #b388ff, #8a2be2)', boxShadow: '0 0 0 4px rgba(138,43,226,0.18), 0 0 18px rgba(138,43,226,0.55)' }}>
@@ -97,6 +111,7 @@ function JobMobileDevice({ job }) {
                 <Box sx={{ paddingBottom: 2 }}>
                     <Typography variant="subtitle1" component="h2">
                         {job.title}
+                        <CopyLink href={`#${jobId(job)}`} label={`${job.title} at ${job.company}`} sx={{ ml: 0.5 }} />
                     </Typography>
                     <Typography variant='body2'>{job.company}</Typography>
                     <Typography variant='caption'>{job.location}</Typography>
@@ -128,7 +143,7 @@ function JobRegular({ job }) {
     const boxStyles = { width: '100%', maxWidth: 720 }
 
     return (
-        <TimelineItem className="reveal">
+        <TimelineItem className="reveal" id={jobId(job)}>
             <TimelineOppositeContent
                 align="right"
                 variant="body2"
@@ -152,6 +167,7 @@ function JobRegular({ job }) {
                     <Box>
                         <Typography variant="h6" component="h2">
                             {job.title}
+                            <CopyLink href={`#${jobId(job)}`} label={`${job.title} at ${job.company}`} sx={{ ml: 0.5 }} />
                         </Typography>
                         <Typography variant='body2'>{job.company}</Typography>
                         <Typography variant='caption'>{job.location}</Typography>
