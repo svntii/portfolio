@@ -1,5 +1,6 @@
 "use client";
-import { Box, Stack, Typography, Paper } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import { Page } from "../layout/page";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -13,7 +14,7 @@ const photosData = [
     camera: "",
     shotby: "Christian Matthew",
     model: "",
-    alt: "Alberquerque Church",
+    alt: "Albuquerque Church",
   },
   {
     project: "misc",
@@ -82,25 +83,34 @@ const photosData = [
 
 export function CapturedContent() {
   return (
-    <Box
-      component="main"
-      sx={{
-        maxWidth: 1100,
-        mx: "auto",
-        px: { xs: 1, sm: 3 },
-        pt: { xs: 2, md: 4 },
-        pb: 14,
-        animation: "fadeIn 0.5s ease-out",
-        "& .slick-dots li button:before": { color: "#fff" },
-        "& .slick-dots li.slick-active button:before": { color: "#b388ff" },
-      }}
-    >
-      <Typography variant="h4" component="h1" sx={{ mb: 2, px: 1 }}>
-        captured 📸
-      </Typography>
-      <Gallery />
-    </Box>
+    <Page title="captured 📸" maxWidth={1100}>
+      <Box
+        sx={{
+          mx: { xs: -1.5, sm: 0 },
+          "& .slick-dots": { bottom: -36 },
+          "& .slick-dots li button:before": { color: "#fff" },
+          "& .slick-dots li.slick-active button:before": { color: "#b388ff" },
+          "& .slick-prev, & .slick-next": { zIndex: 1 },
+          "& .slick-prev": { left: { xs: 4, sm: -28 } },
+          "& .slick-next": { right: { xs: 4, sm: -28 } },
+        }}
+      >
+        <Gallery />
+      </Box>
+    </Page>
   );
+}
+
+// One line of details under a photo, leaving out anything blank.
+function details(photo) {
+  return [
+    photo.shotby && `Shot by ${photo.shotby}`,
+    photo.model && `Model ${photo.model}`,
+    photo.camera,
+    photo.date,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 function Gallery() {
@@ -117,20 +127,19 @@ function Gallery() {
   return (
     <Slider {...settings}>
       {photosData.map((photo, index) => (
-        <Paper elevation={3} sx={{ padding: { xs: 1, sm: 2 }, margin: { xs: 1, sm: 2 } }} key={photo.src}>
-          <Stack
-            direction="column"
-            justifyContent="flex-start"
-            alignItems="center"
-            spacing={3}
+        <Box key={photo.src} sx={{ px: { xs: 0.5, sm: 1 } }}>
+          <Box
+            component="figure"
+            sx={{
+              m: 0,
+              p: { xs: 1, sm: 2 },
+              borderRadius: 3,
+              bgcolor: "rgba(14, 14, 18, 0.72)",
+              border: 1,
+              borderColor: "rgba(255, 255, 255, 0.08)",
+            }}
           >
-            <div
-              style={{
-                position: "relative",
-                width: "100%",
-                height: "60vh",
-              }}
-            >
+            <Box sx={{ position: "relative", width: "100%", height: "62vh" }}>
               <Image
                 src={photo.src}
                 alt={photo.alt}
@@ -139,26 +148,23 @@ function Gallery() {
                 sizes="(max-width: 1100px) 100vw, 1100px"
                 style={{ objectFit: "contain" }}
               />
-            </div>
-            <Box
-              sx={{
-                textAlign: "left",
-                bgcolor: "rgba(255,255,255,0.06)",
-                color: "text.secondary",
-                borderRadius: 1,
-                p: 1.5,
-              }}
-            >
-              <Typography variant="body1">project: {photo.project}</Typography>
-              <Typography variant="body1">date: {photo.date}</Typography>
-              <Typography variant="body1">camera: {photo.camera}</Typography>
-              <Typography variant="body1">shot by: {photo.shotby}</Typography>
-              <Typography variant="body1">
-                model: {photo.model || "n/a"}
-              </Typography>
             </Box>
-          </Stack>
-        </Paper>
+            <Typography
+              component="figcaption"
+              sx={{ mt: 2, textAlign: "center" }}
+            >
+              <Box component="span" sx={{ display: "block", fontWeight: 500 }}>
+                {photo.alt}
+              </Box>
+              <Box
+                component="span"
+                sx={{ display: "block", color: "text.secondary", fontSize: "0.875rem" }}
+              >
+                {details(photo)}
+              </Box>
+            </Typography>
+          </Box>
+        </Box>
       ))}
     </Slider>
   );

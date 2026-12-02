@@ -27,3 +27,15 @@ export const proseSx = {
   "& pre": { overflowX: "auto", p: 2, bgcolor: "rgba(255,255,255,0.06)", borderRadius: 1 },
   "& pre code": { bgcolor: "transparent", p: 0 },
 };
+
+// The panel an article sits on, so long text stays readable over the
+// animated background on every screen size.
+export const articleSx = {
+  bgcolor: "rgba(10, 10, 14, 0.78)",
+  border: 1,
+  borderColor: "rgba(255, 255, 255, 0.08)",
+  borderRadius: 3,
+  px: { xs: 2, sm: 4 },
+  py: { xs: 2.5, sm: 4 },
+  mx: { xs: -0.5, sm: 0 },
+};

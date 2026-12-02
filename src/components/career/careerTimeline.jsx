@@ -189,7 +189,7 @@ function ListAccordion({ title, items, boxStyles }) {
     const visible = (items || []).filter((item) => item && item.trim());
     if (visible.length === 0) return null;
     return (
-        <Accordion disableGutters sx={{ ...boxStyles, '&:before': { display: 'none' }, mb: 1 }}>
+        <Accordion disableGutters sx={{ ...boxStyles, bgcolor: 'rgba(14, 14, 18, 0.72)', border: 1, borderColor: 'rgba(255,255,255,0.08)', borderRadius: 2, overflow: 'hidden', '&:before': { display: 'none' }, mb: 1 }}>
             <AccordionSummary
                 expandIcon={<ExpandMoreIcon />}
                 aria-controls={`${id}-content`}
