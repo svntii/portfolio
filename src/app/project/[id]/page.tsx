@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getAllProjectIds, getProjectData } from "../../../../lib/projects";
 import { ProjectContent } from "@/components/project/projectContent";
+import { pageMeta } from "@/lib/meta";
+import { excerpt } from "@/lib/format";
 
 export const dynamicParams = false;
 
@@ -16,8 +18,14 @@ export async function generateMetadata({
   const { id } = await params;
   const projectData = (await getProjectData(id)) as unknown as {
     title: string;
+    markdownContent: string;
   };
-  return { title: projectData.title };
+  return pageMeta({
+    title: projectData.title,
+    description: excerpt(projectData.markdownContent),
+    path: `/project/${id}`,
+    type: "article",
+  });
 }
 
 export default async function Project({

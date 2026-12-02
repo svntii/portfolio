@@ -1,16 +1,15 @@
-import { parseISO, format } from 'date-fns';
+import { formatDate } from "@/lib/format";
 
+// Dates from front matter ("2024-08-06"), written out in UTC so the day
+// never shifts with the reader's time zone.
 export default function Date({ dateString }) {
-  const date = parseISO(dateString);
-  return <time dateTime={dateString}>{format(date, 'LLLL d, yyyy')}</time>;
+  return <time dateTime={dateString}>{formatDate(dateString)}</time>;
 }
 
 export function DateShort({ dateString }) {
-  const date = parseISO(dateString);
-  return <time dateTime={dateString}>{format(date, 'MMMM yyyy')}</time>;
+  return <time dateTime={dateString}>{formatDate(dateString, false)}</time>;
 }
 
 export function DateShortString({ dateString }) {
-  const date = parseISO(dateString);
-  return format(date, 'MMMM yyyy');
+  return formatDate(dateString, false);
 }
