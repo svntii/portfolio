@@ -61,9 +61,15 @@ export function Profile({
         onToggle={toggle("bio")}
         collapsedHeight={48}
       >
-        <Typography variant="body2" sx={{ lineHeight: 1.7 }}>
-          {description}
-        </Typography>
+        {description.split(/\n{2,}/).map((paragraph, i) => (
+          <Typography
+            key={i}
+            variant="body2"
+            sx={{ lineHeight: 1.7, mt: i ? 1.25 : 0 }}
+          >
+            {paragraph}
+          </Typography>
+        ))}
       </ExpandableCard>
 
       <ExpandableCard
