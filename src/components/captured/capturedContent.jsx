@@ -8,86 +8,16 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Image from "next/image";
 
-const photosData = [
-  {
-    project: "misc",
-    date: "2024-05-18",
-    src: "/captures/misc/20240518_AlbChurch.JPG",
-    camera: "",
-    shotby: "Christian Matthew",
-    model: "",
-    alt: "Albuquerque Church",
-  },
-  {
-    project: "misc",
-    date: "2024-05-18",
-    src: "/captures/misc/20240518_standing.JPG",
-    camera: "",
-    shotby: "Christian Matthew",
-    model: "@svntiiago",
-    alt: "Standing",
-  },
-  {
-    project: "misc",
-    date: "2024-05-18",
-    src: "/captures/misc/20240518_tent.JPG",
-    camera: "",
-    shotby: "Christian Matthew",
-    model: "",
-    alt: "Tent in the morning",
-  },
-  {
-    project: "misc",
-    date: "2024-05-18",
-    src: "/captures/misc/20240518_arches.JPG",
-    camera: "",
-    shotby: "Christian Matthew",
-    model: "@svntiiago",
-    alt: "Santiago in the Distance",
-  },
-  {
-    project: "misc",
-    date: "2024-05-18",
-    src: "/captures/misc/20240518_arch.JPG",
-    camera: "",
-    shotby: "Christian Matthew",
-    model: "",
-    alt: "Arches in the sky",
-  },
-  {
-    project: "misc",
-    date: "2022-07-07",
-    src: "/captures/misc/20220707_lostPath..jpg",
-    camera: "iphone xr",
-    shotby: "Santiago Rodriguez",
-    model: "",
-    alt: "Lost Path",
-  },
-  {
-    project: "misc",
-    date: "2024-08-20",
-    src: "/captures/misc/20240820_highline.jpeg",
-    camera: "Sony a6000 50mm",
-    shotby: "@svntiiago",
-    model: "",
-    alt: "8th (I think) Ave near Red Tree on Highline",
-  },
-  {
-    project: "misc",
-    date: "2024-08-21",
-    src: "/captures/misc/20240821_AAOverMets.jpeg",
-    camera: "Sony a6000 50mm",
-    shotby: "@svntiiago",
-    model: "",
-    alt: "American Airlines over Citi Field",
-  },
-];
+import { photosData } from "./photos";
+import { CopyLink } from "../copyLink";
 
-export function CapturedContent() {
+// initialSlug comes from a photo's own address, /captured/<slug>.
+/** @param {{ initialSlug?: string }} props */
+export function CapturedContent({ initialSlug } = {}) {
   return (
     <Page title="captured 📸" maxWidth={1100}>
       <Box sx={{ mx: { xs: -1.5, sm: 0 } }}>
-        <Gallery />
+        <Gallery initialSlug={initialSlug} />
       </Box>
     </Page>
   );
@@ -120,9 +50,13 @@ const arrowSx = {
 // A swipeable photo carousel built on CSS scroll snapping, so it needs no
 // carousel library. Arrows and dots wrap around like before, the arrow
 // keys work when it has focus, and photos past the first load lazily.
-function Gallery() {
+function Gallery({ initialSlug }) {
   const trackRef = useRef(null);
-  const [current, setCurrent] = useState(0);
+  const initialIndex = Math.max(
+    0,
+    photosData.findIndex((photo) => photo.slug === initialSlug)
+  );
+  const [current, setCurrent] = useState(initialIndex);
   const count = photosData.length;
 
   const go = useCallback(
@@ -136,22 +70,36 @@ function Gallery() {
     [count]
   );
 
+  // Open on the linked photo, then keep the address bar on whichever
+  // photo is showing, so copying the URL shares that photo. The page
+  // only rewrites the address once the visitor moves to another photo.
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
+    let shown = initialIndex;
+    if (initialIndex) track.scrollLeft = initialIndex * track.clientWidth;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() =>
-        setCurrent(Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)))
-      );
+      raf = requestAnimationFrame(() => {
+        const index = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+        setCurrent(index);
+        if (index !== shown && photosData[index]) {
+          shown = index;
+          window.history.replaceState(
+            window.history.state,
+            "",
+            `/captured/${photosData[index].slug}`
+          );
+        }
+      });
     };
     track.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       track.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [initialIndex]);
 
   const onKeyDown = (event) => {
     if (event.key === "ArrowRight") {
@@ -220,14 +168,22 @@ function Gallery() {
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  priority={index === 0}
+                  priority={index === initialIndex}
                   sizes="(max-width: 1100px) 100vw, 1100px"
                   style={{ objectFit: "contain" }}
                 />
               </Box>
               <Typography component="figcaption" sx={{ mt: 2, textAlign: "center" }}>
-                <Box component="span" sx={{ display: "block", fontWeight: 500 }}>
+                <Box
+                  component="span"
+                  sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontWeight: 500 }}
+                >
                   {photo.alt}
+                  <CopyLink
+                    href={`/captured/${photo.slug}`}
+                    label={`the photo ${photo.alt}`}
+                    sx={{ opacity: 0.7 }}
+                  />
                 </Box>
                 <Box
                   component="span"

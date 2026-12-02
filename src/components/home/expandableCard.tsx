@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { CopyLink } from "../copyLink";
 
 // A home-page card that previews its content and expands on click or
 // keyboard. The header is a real button with aria-expanded, so it works
@@ -19,6 +20,7 @@ export function ExpandableCard({
   onToggle,
   collapsedHeight,
   index = 0,
+  id,
   children,
 }: {
   title?: React.ReactNode;
@@ -27,6 +29,8 @@ export function ExpandableCard({
   onToggle: () => void;
   collapsedHeight: number;
   index?: number;
+  // Anchor for deep links: /#socials opens the page with this card open.
+  id?: string;
   children: React.ReactNode;
 }) {
   const bodyId = useId();
@@ -50,6 +54,7 @@ export function ExpandableCard({
   return (
     <Box
       ref={ref}
+      id={id}
       component="section"
       onPointerMove={onPointerMove}
       sx={{
@@ -127,6 +132,13 @@ export function ExpandableCard({
           }}
         />
       </ButtonBase>
+      {id && expanded && (
+        <CopyLink
+          href={`/#${id}`}
+          label={`the ${id} card`}
+          sx={{ position: "absolute", top: 14, right: 48, zIndex: 1, opacity: 0.8 }}
+        />
+      )}
       <Box
         id={bodyId}
         onClick={onBodyClick}

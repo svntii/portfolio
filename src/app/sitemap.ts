@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSortedPostsData } from "../../lib/posts";
 import { getSortedProjectsData } from "../../lib/projects";
+import { photosData } from "@/components/captured/photos";
 
 const base = "https://www.svntiiago.com";
 
@@ -18,5 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.date,
     })),
     ...projects.map((project) => ({ url: `${base}/project/${project.id}` })),
+    ...photosData.map((photo: { slug: string }) => ({
+      url: `${base}/captured/${photo.slug}`,
+    })),
   ];
 }

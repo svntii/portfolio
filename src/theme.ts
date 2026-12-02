@@ -38,6 +38,12 @@ export const theme = createTheme({
           backgroundColor: "rgba(14, 14, 18, 0.72)",
           border: "1px solid rgba(255, 255, 255, 0.1)",
         },
+        // Deep links: anchored spots stop a little below the top edge, and
+        // copy-link buttons appear on hover (always faintly on touch).
+        "[id]": { scrollMarginTop: 24 },
+        ".copy-link": { opacity: 0, transition: "opacity 0.2s" },
+        "*:hover > .copy-link, .copy-link:focus-visible": { opacity: 1 },
+        "@media (hover: none)": { ".copy-link": { opacity: 0.6 } },
         a: { color: "#b388ff" },
         "a:hover": { color: "#d1b3ff" },
         ":focus-visible": {

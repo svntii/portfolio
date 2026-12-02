@@ -4,6 +4,7 @@ import { DateShort } from "../date";
 import BackButton from "../home/backButton";
 import { Page } from "../layout/page";
 import { proseSx, articleSx } from "../layout/prose";
+import { anchoredHeadings } from "../layout/anchoredHeading";
 
 export function ProjectContent({ projectData }) {
   return (
@@ -18,7 +19,9 @@ export function ProjectContent({ projectData }) {
           <DateShort dateString={projectData.end} />
         </Typography>
         <Box sx={{ ...proseSx, "& p img": { mr: 1, verticalAlign: "middle" } }}>
-          <ReactMarkdown>{projectData.markdownContent}</ReactMarkdown>
+          <ReactMarkdown components={anchoredHeadings()}>
+            {projectData.markdownContent}
+          </ReactMarkdown>
         </Box>
       </Box>
     </Page>
