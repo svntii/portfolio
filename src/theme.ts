@@ -38,11 +38,40 @@ export const theme = createTheme({
           from: { opacity: 0 },
           to: { opacity: 1 },
         },
+        "@keyframes riseIn": {
+          from: { opacity: 0, transform: "translateY(14px)" },
+          to: { opacity: 1, transform: "none" },
+        },
+        "@keyframes shimmer": {
+          from: { backgroundPosition: "0% 50%" },
+          to: { backgroundPosition: "200% 50%" },
+        },
+        // Scroll-driven reveal: list rows and timeline entries rise in as
+        // they scroll into view. Browsers without scroll timelines just
+        // show the content, and no JavaScript is involved.
+        "@supports (animation-timeline: view())": {
+          ".reveal": {
+            animation: "riseIn linear both",
+            animationTimeline: "view()",
+            animationRange: "entry 0% cover 20%",
+          },
+        },
+        ".gradient-text": {
+          backgroundImage:
+            "linear-gradient(90deg, #ffffff 0%, #d1b3ff 25%, #8a2be2 50%, #d1b3ff 75%, #ffffff 100%)",
+          backgroundSize: "200% auto",
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
+          animation: "shimmer 8s linear infinite",
+        },
         "@media (prefers-reduced-motion: reduce)": {
           "*, *::before, *::after": {
             animationDuration: "0.01ms !important",
+            animationIterationCount: "1 !important",
             transitionDuration: "0.01ms !important",
           },
+          ".reveal": { animation: "none !important" },
         },
       },
     },

@@ -82,10 +82,10 @@ function JobMobileDevice({ job }) {
     const boxStyles = { width: '100%' }
 
     return (
-        <TimelineItem>
+        <TimelineItem className="reveal">
             <TimelineSeparator>
                 <TimelineConnector sx={{ bgcolor: 'divider' }} />
-                <TimelineDot sx={{ bgcolor: 'secondary.main' }}>
+                <TimelineDot sx={{ background: 'linear-gradient(135deg, #b388ff, #8a2be2)', boxShadow: '0 0 0 4px rgba(138,43,226,0.18), 0 0 18px rgba(138,43,226,0.55)' }}>
                     {Icon && <Icon />}
                 </TimelineDot>
                 <TimelineConnector sx={{ bgcolor: 'divider' }} />
@@ -128,7 +128,7 @@ function JobRegular({ job }) {
     const boxStyles = { width: '100%', maxWidth: 720 }
 
     return (
-        <TimelineItem  >
+        <TimelineItem className="reveal">
             <TimelineOppositeContent
                 align="right"
                 variant="body2"
@@ -139,7 +139,7 @@ function JobRegular({ job }) {
             <TimelineSeparator>
 
                 <TimelineConnector sx={{ bgcolor: 'divider' }} />
-                <TimelineDot sx={{ bgcolor: 'secondary.main' }}>
+                <TimelineDot sx={{ background: 'linear-gradient(135deg, #b388ff, #8a2be2)', boxShadow: '0 0 0 4px rgba(138,43,226,0.18), 0 0 18px rgba(138,43,226,0.55)' }}>
                     {Icon && <Icon />}
                 </TimelineDot>
                 <TimelineConnector sx={{ bgcolor: 'divider' }} />

@@ -6,10 +6,12 @@ import Date from "../date";
 import BackButton from "../home/backButton";
 import { Page } from "../layout/page";
 import { proseSx } from "../layout/prose";
+import { ReadingProgress } from "./readingProgress";
 
 export function PostContent({ postData }) {
   return (
     <Page maxWidth={760}>
+      <ReadingProgress />
       <BackButton href="/blog" label="All posts" />
       <article>
         <Typography variant="h3" component="h1" sx={{ mb: 1, fontSize: { xs: "2rem", md: "2.75rem" } }}>

@@ -17,7 +17,17 @@ export function HomeContent({
   const [expandedBox, setExpandedBox] = useState<string | null>(null);
 
   return (
-    <Box component="main" sx={{ animation: "fadeIn 0.5s ease-out" }}>
+    <Box
+      component="main"
+      sx={{
+        animation: "fadeIn 0.5s ease-out",
+        minHeight: "100dvh",
+        // Soft purple aurora behind the particles.
+        background:
+          "radial-gradient(60vmax 40vmax at 15% 10%, rgba(138,43,226,0.22), transparent 60%), radial-gradient(50vmax 35vmax at 90% 85%, rgba(179,136,255,0.14), transparent 60%), #000",
+        backgroundAttachment: "fixed",
+      }}
+    >
       <ParticlesComponent />
       <Box sx={homeBoxStyle}>
         <Profile

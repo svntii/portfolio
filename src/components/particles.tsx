@@ -8,9 +8,10 @@ import {
 } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 
-// Background particles for the home page. They load after the page is
-// interactive, stay behind the content, use fewer particles on small
-// screens, and hold still for people who ask for reduced motion.
+// Background particles for the home page: a slow purple constellation.
+// Hovering draws links to the pointer and clicking adds a few stars.
+// They load after the page is interactive, stay behind the content, use
+// fewer particles on small screens, and hold still for reduced motion.
 export default function ParticlesComponent() {
   const [init, setInit] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -60,23 +61,28 @@ export default function ParticlesComponent() {
         events: {
           onHover: {
             enable: !reduceMotion,
-            mode: "repulse",
+            mode: "grab",
+          },
+          onClick: {
+            enable: !reduceMotion,
+            mode: "push",
           },
         },
         modes: {
-          repulse: {
-            distance: 200,
-            duration: 0.4,
+          grab: {
+            distance: 180,
+            links: { opacity: 0.55, color: "#b388ff" },
           },
+          push: { quantity: 3 },
         },
       },
       particles: {
-        color: { value: "#ffffff" },
+        color: { value: ["#ffffff", "#d1b3ff", "#b388ff", "#8a2be2"] },
         links: {
-          color: "#ffffff",
+          color: "#b388ff",
           distance: 150,
           enable: true,
-          opacity: 0.5,
+          opacity: 0.22,
           width: 1,
         },
         move: {
@@ -84,16 +90,20 @@ export default function ParticlesComponent() {
           enable: !reduceMotion,
           outModes: { default: OutMode.out },
           random: false,
-          speed: 6,
+          speed: 1.6,
           straight: false,
         },
         number: {
           density: { enable: true },
-          value: small ? 40 : 80,
+          value: small ? 45 : 90,
+          limit: { value: small ? 70 : 140 },
         },
-        opacity: { value: 0.5 },
+        opacity: {
+          value: { min: 0.25, max: 0.8 },
+          animation: { enable: !reduceMotion, speed: 0.6, sync: false },
+        },
         shape: { type: "circle" },
-        size: { value: { min: 1, max: 5 } },
+        size: { value: { min: 1, max: 3.5 } },
       },
       detectRetina: true,
     }),
