@@ -64,6 +64,13 @@ At the end of the day, it doesn't matter. We are balls of atoms formed at the sa
 
 Or will it?
 
+## Further reading
+
+- [What Happens When Everyone Is a Member of Technical Staff?](https://every.to/p/what-happens-when-everyone-is-a-member-of-technical-staff) by Simone Stolzoff (Every): where the title came from, from Bell Labs and Xerox PARC to OpenAI, and what happens to it as a lab grows into a company.
+- [AI companies are banking on this job title](https://www.fastcompany.com/91615945/ai-companies-are-banking-on-this-job-title) by Pavithra Mohan (Fast Company): why "member of technical staff" is spreading across AI companies, and the case that it's as much branding as flattening.
+- [Why techies leave Big Tech](https://newsletter.pragmaticengineer.com/p/leaving-big-tech) by Gergely Orosz (The Pragmatic Engineer): the reasons engineers and managers actually give for leaving, from slower growth to politics.
+- [Your Bottleneck Moved from Building to Deciding](https://www.thoughtspot.com/blog/ai-shifts-software-bottleneck-from-building-to-deciding) by Ivan Seow (ThoughtSpot): the same argument as above, made from the product side. AI made building fast, so decisions are now the constraint.
+
 <!--
 Original draft, kept as written. This comment is removed before the post is rendered, so readers never see it.
 
